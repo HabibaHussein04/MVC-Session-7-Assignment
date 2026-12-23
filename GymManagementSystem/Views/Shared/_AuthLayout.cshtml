@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Route Gym</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/assets/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/assets/css/auth.css" />
+    <link rel="stylesheet" href="~/assets/css/route.css" />
+</head>
+<body>
+    @* Layout for pages used BEFORE login: no sidebar, no top bar *@
+    <div class="auth">
+        <aside class="auth-side">
+            <div class="brand">
+                <span class="brand-mark">R</span>
+                <span class="brand-text">
+                    <span class="brand-name">ROUTE</span>
+                    <span class="brand-sub">Gym Management</span>
+                </span>
+            </div>
+
+            <div class="auth-pitch">
+                <h2>Run your gym from one place.</h2>
+                <p>Members, trainers, plans and sessions — for the gym staff only.</p>
+                <div class="auth-points">
+                    <div><i class="bi bi-people"></i> Members &amp; memberships</div>
+                    <div><i class="bi bi-calendar-week"></i> Trainers &amp; sessions</div>
+                    <div><i class="bi bi-graph-up"></i> Live dashboard</div>
+                </div>
+            </div>
+
+            <div class="auth-foot"><span class="track-chip">.NET Track</span> Route Academy</div>
+        </aside>
+
+        <main class="auth-main">
+            @if (TempData["SuccessMessage"] is not null || TempData["ErrorMessage"] is not null)
+            {
+                <div class="toasts" role="status" aria-live="polite">
+                    @if (TempData["SuccessMessage"] is not null)
+                    {
+                        <div class="toast-r"><i class="bi bi-check-circle-fill"></i><span>@TempData["SuccessMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+                    }
+                    @if (TempData["ErrorMessage"] is not null)
+                    {
+                        <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>@TempData["ErrorMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+                    }
+                </div>
+            }
+            <div class="auth-card">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/assets/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,32 @@
+@model int
+@{
+    ViewData["Title"] = "Razor Demo";
+    string pageTitle = "Route Academy";
+    int age = 25;
+    List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
+}
+<h2>@Model</h2>
+<h1>Welcome to Route</h1>
+<h2>@pageTitle</h2>
+<h2>@age</h2>
+<p>@age + 1</p>
+<p>@(age + 1)</p>
+@if (age >= 18)
+{
+    <p>Adult</p>
+}
+else
+{
+    <p>Under Age</p>
+}
+<ul>
+    @foreach (int n in numbers)
+    {
+        <li>number: @n</li>
+    }
+</ul>
+<p><a href="/Home/Index">Test Link</a></p>
+<p><a asp-controller="Home" asp-action="Index">Test Link (Tag Helper)</a></p>
+<p><a asp-controller="Test" asp-action="Hamada" asp-route-id="5">Test Link (Route ID)</a></p>
+<!-- HTML comment: rendered in browser -->
+@* Razor comment: not rendered in browser *@

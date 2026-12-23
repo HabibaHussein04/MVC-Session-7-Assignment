@@ -1,0 +1,69 @@
+@model CreateMembershipViewModel
+@{
+    ViewData["Title"] = "New membership";
+    var members = (SelectList)ViewBag.Members;
+    var plans = (SelectList)ViewBag.Plans;
+}
+<div class="page-head">
+    <div>
+        <h1 class="page-title">New membership</h1>
+        <p class="page-sub">Put a member on a plan. The end date is calculated from the plan's duration.</p>
+    </div>
+</div>
+
+@if (!members.Any() || !plans.Any())
+{
+    <div class="callout" style="max-width:860px;margin-bottom:18px">
+        <i class="bi bi-info-circle"></i>
+        <div>
+            @if (!members.Any())
+            {
+                <span>There are no members yet. <a asp-controller="Member" asp-action="Create">Add a new member</a>.</span>
+            }
+            else
+            {
+                <span>There are no active plans. <a asp-controller="Plan" asp-action="Index">Activate a plan</a> first.</span>
+            }
+        </div>
+    </div>
+}
+
+<form asp-action="Create" method="post"  class="card-r form-card">
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Membership details</h2>
+        <p class="form-section-hint">Only active plans are listed. Renewals begin after any existing membership ends.</p>
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="MemberId"></label>
+                <select asp-for="MemberId" asp-items="members" class="input-r">
+                    <option value="0">Choose a member</option>
+                </select>
+                <span asp-validation-for="MemberId" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="PlanId"></label>
+                <select asp-for="PlanId" asp-items="plans" class="input-r">
+                    <option value="0">Choose a plan</option>
+                </select>
+                <span asp-validation-for="PlanId" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="StartDate"></label>
+                <input asp-for="StartDate" type="date" class="input-r" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                <div class="field-hint">Today or later. A future date makes it "Upcoming".</div>
+                <span asp-validation-for="StartDate" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Create membership</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

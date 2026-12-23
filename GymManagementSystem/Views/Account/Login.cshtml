@@ -1,0 +1,38 @@
+@using GymManagementSystem.ViewModels.AccountViewModels
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = "_AuthLayout";
+}
+
+<div class="auth-icon"><i class="bi bi-box-arrow-in-right"></i></div>
+<h1 class="auth-title">Welcome back</h1>
+<p class="auth-sub">Sign in with your staff account to manage the gym.</p>
+
+<form asp-action="Login" method="post">
+    <input asp-for="ReturnUrl" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+    <div class="field">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="input-r" placeholder="name@gym.com" autocomplete="username" autofocus />
+        <span asp-validation-for="Email" class="field-error"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="Password"></label>
+        <input asp-for="Password" class="input-r" placeholder="••••••••" autocomplete="current-password" />
+        <span asp-validation-for="Password" class="field-error"></span>
+    </div>
+
+    <div class="auth-row">
+        <label class="check-r"><input asp-for="RememberMe" /> @Html.DisplayNameFor(m => m.RememberMe)</label>
+        <a asp-action="ForgetPassword">Forgot password?</a>
+    </div>
+
+    <button type="submit" class="btn-r btn-primary-r btn-block"><i class="bi bi-box-arrow-in-right"></i> Login</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
